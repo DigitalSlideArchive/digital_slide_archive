@@ -1,5 +1,5 @@
 {
-  "girder/girder/branches/3.x-maintenance": "33144bd98364a043322005fc584191a08fdd5217",
+  "girder/girder/branches/3.x-maintenance": "4f965a22cb7326b51873a10cdfbe207730aa7a65",
   "girder/girder_worker/branches/master": "ca1a11242f5e97fc292970514b6c2affce2abe84",
   "girder/girder_worker_utils/branches/master": "f55c1e6a22e6f19045ac9d976c78801a6e3ddead",
   "girder/large_image/branches/girder-3": "077cfdfd3490730c15eda7be362525e09de0d1a5",
@@ -7,7 +7,7 @@
   "DigitalSlideArchive/HistomicsUI/branches/girder-3": "e79638e1603dc8bc2a6a4b215b06f6c798b90753",
   "DigitalSlideArchive/import-tracker/branches/main": "055e395e9d9c2de965624391e8f6a1010f42141e",
   "DigitalSlideArchive/girder_assetstore/branches/girder-3": "dbf539d8212de175a7eb65fa78d17d380fe6e46d",
-  "girder/girder/branches/master": "ca941b6e9477fbc20a0cb968dfdafbccdc450f09",
+  "girder/girder/branches/master": "6559f0de4438f1b58491d59d0fa9729aaa3edd05",
   "girder/large_image/branches/girder-5": "ee7373cc78b4c85a552ca63534a3efec68931e0e",
   "DigitalSlideArchive/HistomicsUI/branches/girder-5": "4b565a5a33f815036115664313be812ad411e84c",
   "DigitalSlideArchive/girder_assetstore/branches/girder-5": "f860fef09e0530965e03f0d43fd3d87651628755",
