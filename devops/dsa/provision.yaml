@@ -26,6 +26,15 @@ rebuild-client: False
 # If rebuild-client is true, we can remove node-modules after the build; this
 # is recommended for production mode
 prune-node-modules: True
+# Remove all nvm-installed node versions and the npm cache after client code
+# is built.  nvm itself is kept, so node can be reinstalled in a running
+# container with
+#   . /root/.nvm/nvm.sh && nvm install "$(basename "$(dirname "$(readlink /usr/local/node)")")"
+# which restores the exact version that was removed so that the
+# /usr/local/node link on the PATH works again.  Note that a reinstalled node
+# ships with its original bundled npm, not the CVE-patched npm from the base
+# docker image.
+remove-node: False
 # Run additional shell commands before start
 # shell:
 #   - ls
