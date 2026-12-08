@@ -55,7 +55,7 @@ repos:
     exclude: (?x)^(.*_config.yml|.*\.(lock|scss))$
     args:
       - --ignore-words-list
-      - "hist,indext,pixelx,thex,subtile"
+      - "hist,indext,passt,pixelx,thex,subtile"
 - repo: https://github.com/syntaqx/git-hooks
   rev: v0.0.18
   hooks:
