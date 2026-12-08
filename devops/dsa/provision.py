@@ -303,6 +303,9 @@ def preprovision(opts):
                 'git -C "$d" ls-files --error-unmatch package-lock.json >/dev/null 2>&1; '
                 '[ $? = 1 ] || continue; fi; '
                 'rm -f "$f"; done\' sh {} +')
+        # This has to be chained after the build, since the build may run in
+        # the background
+        cmd = remove_node(opts, cmd)
         try:
             if not getattr(opts, 'no_wait', False):
                 subprocess.check_call(cmd, shell=True)
@@ -313,6 +316,31 @@ def preprovision(opts):
         except Exception:
             logger.error(f'Failed to run {cmd}')
             raise
+    else:
+        remove_node(opts)
+
+
+def remove_node(opts, cmd=None):
+    """
+    If the remove-node option is set, remove all nvm-installed node versions
+    and the npm cache.  nvm itself is kept so that node can be reinstalled.
+
+    :param opts: the argparse options.
+    :param cmd: if not None, a shell command that the removal should be
+        chained after; the combined command is returned rather than run.
+    :returns: the command, modified to include the removal if appropriate.
+    """
+    remove_cmd = 'rm -rf /root/.nvm/versions/node /root/.nvm/.cache /root/.npm'
+    if not getattr(opts, 'remove-node', None):
+        return cmd
+    if cmd is not None:
+        return cmd + ' && ' + remove_cmd
+    logger.info('Removing node: %s', remove_cmd)
+    try:
+        subprocess.check_call(remove_cmd, shell=True)
+    except Exception:
+        logger.error(f'Failed to run {remove_cmd}')
+        raise
 
 
 def clean_delete_locks():
@@ -683,6 +711,11 @@ if __name__ == '__main__':  # noqa
     parser.add_argument(
         '--prune-node-modules', dest='prune-node-modules', action='store_true',
         default=False, help='Prune node_modules after rebuild client.')
+    parser.add_argument(
+        '--remove-node', dest='remove-node', action='store_true',
+        default=False, help='Remove all nvm-installed node versions and the '
+        'npm cache after the pip, shell, and rebuild client steps.  nvm '
+        'itself is kept so node can be reinstalled.')
     parser.add_argument(
         '--slicer-cli-image', dest='slicer-cli-image', action='append',
         help='Install slicer_cli images, only pulling if not present.')

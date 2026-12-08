@@ -316,6 +316,16 @@ def preprovision(opts):
         except Exception:
             logger.error(f'Failed to run {cmd}')
             raise
+    if getattr(opts, 'remove-node', None):
+        # Remove all nvm-installed node versions and the npm cache; nvm itself
+        # is kept so that node can be reinstalled.
+        cmd = 'rm -rf /root/.nvm/versions/node /root/.nvm/.cache /root/.npm'
+        logger.info('Removing node: %s', cmd)
+        try:
+            subprocess.check_call(cmd, shell=True)
+        except Exception:
+            logger.error(f'Failed to run {cmd}')
+            raise
 
 
 def clean_delete_locks():
@@ -692,6 +702,11 @@ if __name__ == '__main__':  # noqa
         default=False, help='Remove node_modules directories and '
         'package-lock.json files that are not tracked by git from /opt after '
         'the pip and shell steps.')
+    parser.add_argument(
+        '--remove-node', dest='remove-node', action='store_true',
+        default=False, help='Remove all nvm-installed node versions and the '
+        'npm cache after the pip and shell steps.  nvm itself is kept so node '
+        'can be reinstalled.')
     parser.add_argument(
         '--slicer-cli-image', dest='slicer-cli-image', action='append',
         help='Install slicer_cli images, only pulling if not present.')
