@@ -4,13 +4,13 @@
   "girder/girder_worker_utils/branches/master": "f55c1e6a22e6f19045ac9d976c78801a6e3ddead",
   "girder/large_image/branches/girder-3": "077cfdfd3490730c15eda7be362525e09de0d1a5",
   "girder/slicer_cli_web/branches/master": "9da9ba6b2d9936a01e7f529ca0d51e4ce6e53566",
-  "DigitalSlideArchive/HistomicsUI/branches/girder-3": "e79638e1603dc8bc2a6a4b215b06f6c798b90753",
+  "DigitalSlideArchive/HistomicsUI/branches/girder-3": "424a1cde93432804f834d68ec9d998b40dea0e85",
   "DigitalSlideArchive/import-tracker/branches/main": "055e395e9d9c2de965624391e8f6a1010f42141e",
   "DigitalSlideArchive/girder_assetstore/branches/girder-3": "dbf539d8212de175a7eb65fa78d17d380fe6e46d",
-  "girder/girder/branches/master": "5ccdea45c5dc4c0f290e1666bb22655ec5f35bd7",
-  "girder/large_image/branches/girder-5": "ee7373cc78b4c85a552ca63534a3efec68931e0e",
-  "DigitalSlideArchive/HistomicsUI/branches/girder-5": "4b565a5a33f815036115664313be812ad411e84c",
+  "girder/girder/branches/master": "880ca6b0866fde372fd3bc9eb8c6c292ef249d80",
+  "girder/large_image/branches/girder-5": "aade68fc2d93e9fee75f0d3bccc02e5dfca01aa5",
+  "DigitalSlideArchive/HistomicsUI/branches/girder-5": "e97bfa74703d11a197688e550a1415d4db9aa2ac",
   "DigitalSlideArchive/girder_assetstore/branches/girder-5": "f860fef09e0530965e03f0d43fd3d87651628755",
-  "girder/large_image_wheels/branches/gh-pages": "e0cb7bfef75b43ed31f10430199fdb638885c477",
+  "girder/large_image_wheels/branches/gh-pages": "33089550855eb61681ecad412efb061719874a7c",
   "OpenGeoscience/geojs/branches/master": "500ca33209c86fa40cb15d6722a55f83faa43162"
 }
